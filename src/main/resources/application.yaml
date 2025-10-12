@@ -1,0 +1,48 @@
+server:
+  name: another-consumption
+  port: 8080
+  servlet:
+    context-path: /api/
+spring:
+  datasource:
+    username: postgres
+    password: postgres
+    url: jdbc:postgresql://localhost:5432/postgres
+  jpa:
+    show-sql: false
+    open-in-view: true
+    hibernate:
+      ddl-auto: validate
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-root.yaml
+    drop-first: false
+  docker:
+    compose:
+      enabled: true
+      file: compose.yaml
+  kafka:
+    consumer:
+      bootstrap-servers: localhost:9092
+      group-id: ${server.name}
+      auto-offset-reset: earliest
+kafka:
+  producer:
+    consumption:
+      schedule-rate-in-ms: 5_000
+      version: 1.0.0
+      device-ids: device-1, device-2, device-3
+      min-value: 0
+      max-value: 20
+  topics:
+    consumption: consumption-v1
+logging:
+  file:
+    name: ${server.name}.log
+  level:
+    github.ablandel: DEBUG
+    org.apache.kafka: WARN
+  logback:
+    rollingpolicy:
+      file-name-pattern: ${server.name}-%d{yyyy-MM-dd}.%i.log
+      max-file-size: 100KB
+      max-history: 5
