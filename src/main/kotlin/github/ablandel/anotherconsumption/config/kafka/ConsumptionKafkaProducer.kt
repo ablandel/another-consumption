@@ -1,12 +1,12 @@
 package github.ablandel.anotherconsumption.config.kafka
 
-import com.fasterxml.jackson.databind.ObjectMapper
 import github.ablandel.anotherconsumption.config.kafka.message.ConsumptionMessage
 import org.slf4j.LoggerFactory
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.kafka.core.KafkaTemplate
 import org.springframework.scheduling.annotation.Scheduled
 import org.springframework.stereotype.Component
+import tools.jackson.databind.json.JsonMapper
 import java.lang.invoke.MethodHandles
 import java.time.Instant
 import kotlin.random.Random
@@ -26,7 +26,7 @@ class ConsumptionKafkaProducer(
     @param:Value($$"${kafka.producer.consumption.min-value}")
     private val minValue: Long,
     private val kafkaTemplate: KafkaTemplate<String, String>,
-    private val objectMapper: ObjectMapper,
+    private val jsonMapper: JsonMapper,
 ) {
     @Scheduled(fixedRateString = $$"${kafka.producer.consumption.schedule-rate-in-ms}")
     private fun generateConsumptionForDevices() {
@@ -39,7 +39,7 @@ class ConsumptionKafkaProducer(
                 .send(
                     consumptionTopic,
                     it,
-                    objectMapper.writeValueAsString(
+                    jsonMapper.writeValueAsString(
                         ConsumptionMessage(
                             timestamp = now,
                             version = version,

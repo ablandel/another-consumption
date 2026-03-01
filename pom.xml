@@ -5,12 +5,12 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.5.6</version>
+        <version>4.0.2</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>github.ablandel</groupId>
     <artifactId>another-consumption</artifactId>
-    <version>1.0.0</version>
+    <version>2.0.0</version>
     <name>another-consumption</name>
     <description>Simple project to test Maven + Kotlin + Kafka + Spring Boot against a relational a time series database.
     </description>
@@ -28,12 +28,11 @@
         <url/>
     </scm>
     <properties>
-        <java.version>21</java.version>
-        <kotlin.version>2.2.20</kotlin.version>
+        <java.version>25</java.version>
+        <kotlin.version>2.3.10</kotlin.version>
         <liquibase-core.version>5.0.1</liquibase-core.version>
-        <maven-antrun-plugin.version>3.1.0</maven-antrun-plugin.version>
-        <ktlint-cli.version>1.7.1</ktlint-cli.version>
-        <spring-kafka.version>3.3.10</spring-kafka.version>
+        <maven-antrun-plugin.version>3.2.0</maven-antrun-plugin.version>
+        <ktlint-cli.version>1.8.0</ktlint-cli.version>
     </properties>
     <dependencyManagement>
         <dependencies>
@@ -54,7 +53,7 @@
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-web</artifactId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -65,13 +64,16 @@
             <artifactId>spring-boot-docker-compose</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.springframework.kafka</groupId>
-            <artifactId>spring-kafka</artifactId>
-            <version>${spring-kafka.version}</version>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-liquibase</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.fasterxml.jackson.core</groupId>
-            <artifactId>jackson-annotations</artifactId>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-kafka</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-jackson</artifactId>
         </dependency>
         <dependency>
             <groupId>com.fasterxml.jackson.module</groupId>
@@ -88,11 +90,6 @@
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.liquibase</groupId>
-            <artifactId>liquibase-core</artifactId>
-            <version>${liquibase-core.version}</version>
         </dependency>
     </dependencies>
 
@@ -135,7 +132,7 @@
                 <executions>
                     <execution>
                         <id>ktlint</id>
-                        <phase>validate</phase>
+                        <phase>verify</phase>
                         <configuration>
                             <target name="ktlint">
                                 <java taskname="ktlint" dir="${basedir}" fork="true" failonerror="true"
@@ -157,11 +154,6 @@
                     </dependency>
                 </dependencies>
             </plugin>
-            <plugin>
-                <groupId>org.graalvm.buildtools</groupId>
-                <artifactId>native-maven-plugin</artifactId>
-            </plugin>
         </plugins>
     </build>
-
 </project>

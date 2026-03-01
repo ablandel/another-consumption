@@ -21,10 +21,12 @@ spring:
       enabled: true
       file: compose.yaml
   kafka:
+    bootstrap-servers: localhost:9092
     consumer:
-      bootstrap-servers: localhost:9092
       group-id: ${server.name}
       auto-offset-reset: earliest
+    listener:
+      ack-mode: manual
 kafka:
   producer:
     consumption:
