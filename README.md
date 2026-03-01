@@ -1,6 +1,6 @@
 # Another Consumption (٩⚡◡⚡)۶
 
-Simple project to test Maven + Kotlin + Kafka + Spring Boot against a relational and time series database.
+Simple project to test Maven + Kotlin + Kafka + Spring Boot against a time series database.
 
 ### Start the project
 

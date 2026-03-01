@@ -10,9 +10,9 @@
     </parent>
     <groupId>github.ablandel</groupId>
     <artifactId>another-consumption</artifactId>
-    <version>1.0.0-SNAPSHOT</version>
+    <version>1.0.0</version>
     <name>another-consumption</name>
-    <description>Simple project to test Maven + Kotlin + Kafka + Spring Boot against a relational and time series database.
+    <description>Simple project to test Maven + Kotlin + Kafka + Spring Boot against a relational a time series database.
     </description>
     <url/>
     <licenses>
